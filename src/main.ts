@@ -89,7 +89,7 @@ if ('IntersectionObserver' in window && navSections.length > 0) {
                 }
             });
         },
-        { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
+        { rootMargin: '-30% 0px -65% 0px', threshold: 0 },
     );
 
     navSections.forEach((section) => spy.observe(section));

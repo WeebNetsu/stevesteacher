@@ -10,6 +10,7 @@ export const SITE = {
     handle: '@Stevesteacher',
     youtube: 'https://www.youtube.com/@Stevesteacher',
     subscribe: 'https://www.youtube.com/@Stevesteacher?sub_confirmation=1',
+    membership: 'https://www.youtube.com/@Stevesteacher/join',
     videos: 'https://www.youtube.com/@Stevesteacher/videos',
     playlists: 'https://www.youtube.com/@Stevesteacher/playlists',
     discord: 'https://discord.gg/NGtD9s6',
@@ -29,6 +30,7 @@ export const NAV_LINKS = [
     { label: 'Start here', href: '#series' },
     { label: 'Videos', href: '#videos' },
     { label: 'About', href: '#about' },
+    { label: 'Support', href: '#membership' },
     { label: 'Community', href: '#community' },
 ] as const;
 

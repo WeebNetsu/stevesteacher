@@ -323,7 +323,7 @@ const promptLine = (cmd: string) =>
     `<p class="text-white/60"><span class="text-brand-green">steve@stevesteacher</span><span class="text-white/45">:</span><span class="text-brand-teal">~</span><span class="text-white/45">$</span> <span class="text-white">${cmd}</span></p>`;
 
 const aboutSection = () => `
-<section id="about" class="relative scroll-mt-20 overflow-hidden py-24 sm:py-32">
+<section id="about" class="relative scroll-mt-20 overflow-hidden pb-16 pt-24 sm:pb-20 sm:pt-32">
     <div class="pointer-events-none absolute -right-24 top-1/3 h-[26rem] w-[26rem] rounded-full bg-brand-gold/10 blur-[140px]" aria-hidden="true"></div>
     <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
         <div class="lg:col-span-6" data-reveal>
@@ -405,6 +405,36 @@ const aboutSection = () => `
 </section>`;
 
 /* ------------------------------------------------------------------ */
+/*  Membership callout                                                 */
+/* ------------------------------------------------------------------ */
+
+const membershipSection = () => `
+<section id="membership" class="relative scroll-mt-24 pb-20 sm:pb-24">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="relative isolate overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.025] px-5 py-6 sm:rounded-3xl sm:px-8 sm:py-7" data-reveal>
+            <div class="pointer-events-none absolute -left-16 -top-20 -z-10 h-48 w-48 rounded-full bg-brand-gold/10 blur-3xl" aria-hidden="true"></div>
+            <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+                <div class="flex items-start gap-4">
+                    <span class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-gold/25 bg-brand-gold/10 text-brand-gold sm:h-12 sm:w-12">
+                        ${icons.heart('h-5 w-5')}
+                    </span>
+                    <div>
+                        <p class="inline-flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-brand-teal">
+                            <span>04</span><span class="h-px w-8 bg-brand-teal/50"></span> Membership
+                        </p>
+                        <h2 class="mt-2 font-display text-xl font-bold tracking-tight text-white sm:text-2xl">Enjoying the videos?</h2>
+                        <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-white/65">YouTube memberships are a simple way to support the channel — and you'll get access to members-only perks on YouTube too.</p>
+                    </div>
+                </div>
+                <a href="${SITE.membership}" target="_blank" rel="noopener noreferrer" class="group inline-flex shrink-0 items-center justify-center gap-2 self-stretch rounded-full border border-brand-gold/40 bg-brand-gold/10 px-5 py-3 text-sm font-semibold text-brand-gold transition duration-300 hover:-translate-y-0.5 hover:bg-brand-gold hover:text-ink-950 sm:self-auto">
+                    Become a member <span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">${icons.arrowUpRight('h-4 w-4')}</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>`;
+
+/* ------------------------------------------------------------------ */
 /*  Community call to action                                           */
 /* ------------------------------------------------------------------ */
 
@@ -419,7 +449,7 @@ const communitySection = () => `
             <div class="grid items-center gap-10 lg:grid-cols-12">
                 <div class="lg:col-span-8">
                     <p class="inline-flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-950/75">
-                        <span>04</span><span class="h-px w-8 bg-ink-950/30"></span> Join in
+                        <span>05</span><span class="h-px w-8 bg-ink-950/30"></span> Join in
                     </p>
                     <h2 class="mt-4 max-w-2xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.4rem]">Learning is better with company.</h2>
                     <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-950/75 sm:text-lg">Subscribe on YouTube for a new video every week, or jump into the Discord to ask questions, share your projects and hang out with other curious people.</p>
@@ -502,6 +532,7 @@ const footer = () => `
                     { label: 'Start here', href: '#series' },
                     { label: 'Watch now', href: '#videos' },
                     { label: 'About Steve', href: '#about' },
+                    { label: 'Membership', href: '#membership' },
                     { label: 'Community', href: '#community' },
                 ])}
                 ${footerColumn(
@@ -546,6 +577,7 @@ ${header()}
     ${seriesSection()}
     ${videosSection()}
     ${aboutSection()}
+    ${membershipSection()}
     ${communitySection()}
 </main>
 ${footer()}`;
