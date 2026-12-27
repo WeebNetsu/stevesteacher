@@ -1,1 +1,205 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Deep navy palette pulled from the channel logo */
+    --color-ink-950: #08071a;
+    --color-ink-900: #0d0b24;
+    --color-ink-850: #110e2d;
+    --color-ink-800: #17133a;
+    --color-ink-700: #221c52;
+
+    /* Warm paper tone for the light section */
+    --color-cream: #f4f0e6;
+
+    /* Accents from the logo */
+    --color-brand-teal: #5fd4cc;
+    --color-brand-gold: #f5c542;
+    --color-brand-green: #4ad295;
+    --color-brand-sky: #6cb6ff;
+    --color-brand-coral: #ff8a65;
+    --color-brand-violet: #b196ff;
+    --color-brand-rose: #ff8fb1;
+    --color-brand-lime: #b8e05a;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        background-color: var(--color-ink-950);
+        color: #fff;
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+        background-color: var(--color-brand-gold);
+        color: var(--color-ink-950);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand-gold);
+        outline-offset: 3px;
+    }
+
+    [data-surface='light'] :focus-visible {
+        outline-color: var(--color-ink-950);
+    }
+}
+
+/* ---------- Header ---------- */
+
+#site-header {
+    border-bottom: 1px solid transparent;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        backdrop-filter 0.3s ease;
+}
+
+#site-header.is-scrolled,
+#site-header.menu-open {
+    background-color: color-mix(in srgb, var(--color-ink-950) 94%, transparent);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+}
+
+.nav-link.is-active {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+/* ---------- Hero backdrop ---------- */
+
+.bg-grid {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
+}
+
+/* ---------- Marquee ---------- */
+
+.marquee-track {
+    animation: marquee 42s linear infinite;
+    will-change: transform;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes floaty {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-float {
+    animation: floaty 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+    animation: floaty 8s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 45s linear infinite;
+}
+
+.animate-spin-slower {
+    animation: spin-slow 70s linear infinite;
+}
+
+.animate-spin-reverse {
+    animation: spin-slow 32s linear infinite reverse;
+}
+
+@keyframes blink {
+    0%,
+    49% {
+        opacity: 1;
+    }
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+.animate-blink {
+    animation: blink 1.1s steps(1) infinite;
+}
+
+/* Scroll-triggered reveal (only enabled once JS has wired up the observer) */
+.reveal-ready [data-reveal] {
+    opacity: 0;
+}
+
+.reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes reveal-up {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .marquee-track {
+        animation: none !important;
+    }
+}
