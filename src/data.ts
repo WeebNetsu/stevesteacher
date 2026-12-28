@@ -17,7 +17,7 @@ export const SITE = {
     x: 'https://x.com/stevesteacherYT',
     github: 'https://github.com/WeebNetsu',
     odysee: 'https://odysee.com/$/invite/@stevesteacher:0',
-    email: 'StevesTeacherYT@gmail.com',
+    email: 'contact@stevesteacher.com',
 } as const;
 
 export const STATS = [
